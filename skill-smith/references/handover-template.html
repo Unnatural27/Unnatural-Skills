@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{SKILL_NAME}} — how it works</title>
+<meta name="description" content="{{ONE_LINE}}">
+
+<!--
+  =====================================================================
+  SKILL-SMITH HANDOVER DOCUMENT TEMPLATE
+  =====================================================================
+  Copy this file, replace every {{PLACEHOLDER}}, delete this comment,
+  and save it as <skill-name>.html wherever the user asked.
+
+  Placeholders:
+    {{SKILL_NAME}}     kebab-case folder name, e.g. shrink-video
+    {{TITLE}}          human title, e.g. Shrink Video
+    {{ONE_LINE}}       one sentence: what it does. No jargon.
+    {{SUMMARY_1}}      2-3 sentences: what this is and why it exists.
+    {{SUMMARY_2}}      2-3 sentences: what changes now that they have it.
+    {{FIRES_LABEL}}    "Fires on its own" OR "Runs when you call it"
+    {{FIRES_DETAIL}}   one sentence explaining that choice in plain words
+    {{DOES_CARDS}}     repeat the .card block, one per real capability (3-6);
+                       each card has {{CARD_TITLE}} (a few words) + {{CARD_BODY}} (1-2 sentences)
+    {{STEPS}}          repeat the .step block, one per step of THIS skill's own
+                       process, in order (not skill-smith's phases);
+                       each step has {{STEP_TITLE}} + {{STEP_BODY}}
+    {{PHRASES}}        repeat the .phrase block, one {{PHRASE}} each — see the
+                       Auto/On-call rule below for what the phrases mean in each case
+    {{SLASH}}          the slash command (= the skill's folder name), e.g. /shrink-video
+    {{BUILT_DATE}}     e.g. 2026-07-23
+
+  Rules for filling it in:
+  - Write for someone who has never built a skill. No Claude Code
+    internals they don't need, no jargon, no phase numbers without names.
+  - SECTION 4 HAS TWO VARIANTS — use the one matching how the skill fires:
+      * AUTO: the phrases ARE the triggers. Every phrase must be one the
+        skill actually fires on; do not invent friendly-sounding phrases
+        that won't work. Keep the "Or run it yourself" line.
+      * ON-CALL: NO phrase starts it — the command does. Keep VARIANT B
+        and DELETE VARIANT A. The chips there describe what the skill is
+        FOR, so people recognise when they want it; they are not things
+        to say to start it.
+    Both variants are live markup — delete the one you aren't using, or
+    the page shows the section twice. Getting this backwards teaches the
+    owner a way of using their skill that does not work.
+  - Keep the four sections and their order. They answer the four
+    questions people actually have, in the order they have them.
+  - Styling is self-contained — no external fonts, scripts, or images.
+    Swap the tokens in :root to restyle the whole page.
+  =====================================================================
+-->
+
+<style>
+:root{
+  --bg:#0A0C0F; --s1:#12161C; --s2:#1A2028; --s3:#242B34;
+  --ink:#EDEFF2; --mut:#8B94A0; --dim:#5C6570; --on-acc:#03231E;
+  --line:rgba(237,239,242,.1); --line2:rgba(237,239,242,.18);
+  --acc:#21C0AC; --acc-press:#1BA894; --acc-tint:rgba(33,192,172,.15);
+  --f-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  --f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);
+  -webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 32px}
+.kick{font:600 11px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+
+/* ---- header ---- */
+.hero{padding:76px 0 54px;border-bottom:1px solid var(--line)}
+.hero .kick{margin-bottom:22px}
+.hero h1{font:800 clamp(32px,5vw,50px)/1.05 var(--f-ui);letter-spacing:-.038em;
+  text-wrap:balance;max-width:18ch}
+.hero .one{margin-top:20px;max-width:58ch;font-size:17px;color:var(--mut)}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.badge{display:inline-flex;align-items:center;gap:8px;font:600 12.5px/1 var(--f-ui);
+  padding:11px 16px;border-radius:100px;background:var(--s1);
+  border:1px solid var(--line);color:var(--mut)}
+.badge b{color:var(--acc);font-weight:600}
+.badge code{font:600 12px/1 var(--f-mono);color:var(--ink)}
+
+/* ---- sections ---- */
+.sec{padding:64px 0 8px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.sec__n{font:600 11px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--acc);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec__n::after{content:"";height:1px;width:48px;background:currentColor;opacity:.4}
+.sec h2{font:800 clamp(24px,3vw,32px)/1.12 var(--f-ui);letter-spacing:-.03em;
+  text-wrap:balance;margin-bottom:22px}
+.sec p{color:var(--mut);font-size:15.5px;max-width:64ch}
+.sec p + p{margin-top:16px}
+.sec p strong{color:var(--ink);font-weight:600}
+
+/* ---- what it does: cards ---- */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:4px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:22px 20px 24px}
+.card h3{font:700 16.5px/1.25 var(--f-ui);letter-spacing:-.022em;margin-bottom:9px}
+.card p{font-size:14px;color:var(--mut);line-height:1.55;max-width:none}
+
+/* ---- how it works: steps ---- */
+.step{display:flex;gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step__n{flex:none;width:46px;font:800 26px/1 var(--f-ui);letter-spacing:-.04em;
+  color:var(--acc);font-variant-numeric:tabular-nums}
+.step__b{flex:1;min-width:0}
+.step__b h3{font:700 17px/1.25 var(--f-ui);letter-spacing:-.024em}
+.step__b p{margin-top:8px;font-size:14.5px;color:var(--mut);max-width:66ch}
+@media (max-width:640px){.step{gap:14px}.step__n{width:34px;font-size:22px}}
+
+/* ---- how to use: phrases ---- */
+.phrases{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 26px}
+.phrase{font:600 13px/1 var(--f-mono);padding:12px 16px;border:1px solid var(--line2);
+  border-radius:100px;color:var(--ink);background:var(--s1)}
+.phrase::before{content:"“";color:var(--acc)}
+.phrase::after{content:"”";color:var(--acc)}
+.slash{display:inline-flex;align-items:center;gap:10px;font:600 13.5px/1.5 var(--f-mono);
+  color:var(--mut);background:var(--s1);border:1px solid var(--line);
+  border-radius:22px;padding:13px 18px;flex-wrap:wrap;max-width:100%}
+.slash b{color:var(--acc);font-weight:600;overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;
+  font-size:12.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kick">Your skill · built with skill-smith</p>
+    <h1>{{TITLE}}</h1>
+    <p class="one">{{ONE_LINE}}</p>
+    <div class="badges">
+      <span class="badge"><b>{{FIRES_LABEL}}</b></span>
+      <span class="badge">Type <code>{{SLASH}}</code></span>
+      <span class="badge">Lives at <code>~/.claude/skills/{{SKILL_NAME}}/</code></span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1 · SUMMARY -->
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec__n">01 · Summary</p>
+      <h2>What this is.</h2>
+      <p>{{SUMMARY_1}}</p>
+      <p>{{SUMMARY_2}}</p>
+      <p>{{FIRES_DETAIL}}</p>
+    </div>
+  </section>
+
+  <!-- 2 · WHAT IT DOES -->
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec__n">02 · What it does</p>
+      <h2>The jobs it handles for you.</h2>
+      <div class="grid">
+        <!-- {{DOES_CARDS}} — repeat this block, 3 to 6 times -->
+        <article class="card">
+          <h3>{{CARD_TITLE}}</h3>
+          <p>{{CARD_BODY}}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · HOW IT WORKS -->
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec__n">03 · How it works</p>
+      <h2>What happens after you ask.</h2>
+      <div class="steps">
+        <!-- {{STEPS}} — repeat this block, one per step, in order -->
+        <div class="step">
+          <div class="step__n">01</div>
+          <div class="step__b">
+            <h3>{{STEP_TITLE}}</h3>
+            <p>{{STEP_BODY}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · HOW TO USE IT -->
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec__n">04 · How to use it</p>
+
+      <!-- ======================================================================
+           TWO VARIANTS BELOW. Both are live markup, so you must DELETE the one
+           you are not using — if you leave both, the page shows the section
+           twice and contradicts itself.
+             * skill fires AUTO     -> keep VARIANT A, delete VARIANT B
+             * skill is ON-CALL     -> keep VARIANT B, delete VARIANT A
+           Nothing needs uncommenting; just delete the block you don't want.
+           ====================================================================== -->
+
+      <!-- ---------- VARIANT A: AUTO — the phrases start it. Repeat the .phrase
+           span once per phrase that ACTUALLY triggers the skill. ---------- -->
+      <h2>Say any of these.</h2>
+      <div class="phrases">
+        <span class="phrase">{{PHRASE}}</span>
+      </div>
+      <p>Or run it yourself any time by typing the command below. Typing the command always works,
+        even for skills that normally start on their own.</p>
+      <p><span class="slash">Command <b>{{SLASH}}</b></span></p>
+
+      <!-- ---------- VARIANT B: ON-CALL — only the command starts it. Repeat the
+           .phrase span once per JOB the skill handles; those describe what it is
+           FOR, and saying them is not what starts it. ---------- -->
+      <h2>Type the command.</h2>
+      <p>This one waits to be called — it won't start on its own. Type this in Claude Code and it
+        runs; there's nothing to set up and nothing to fill in.</p>
+      <p><span class="slash">Command <b>{{SLASH}}</b></span></p>
+      <p>It's the skill you want for jobs like these:</p>
+      <div class="phrases">
+        <span class="phrase">{{PHRASE}}</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">{{TITLE}} · built with skill-smith on {{BUILT_DATE}} · this page describes the
+    skill installed at <code>~/.claude/skills/{{SKILL_NAME}}/</code></div>
+</footer>
+
+</body>
+</html>
